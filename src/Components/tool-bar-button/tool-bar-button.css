@@ -1,0 +1,25 @@
+:host {
+  display: flex;
+}
+
+button {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: #f5f0ff;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #e4d8ff;
+}
+
+button.active {
+  background: #cdb8fc;
+}

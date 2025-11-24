@@ -1,0 +1,245 @@
+
+:host {
+	display: block;
+	width: 100%;
+	font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.top-bar {
+	display: grid;
+	grid-template-columns: auto auto 1fr auto;
+	align-items: center;
+	gap: 1rem;
+	padding: 0 1.5rem;
+	min-height: 60px;
+	color: #fefefe;
+	background: linear-gradient(90deg, #0dd0d4 0%, #4f8afc 50%, #7743f0 100%);
+	box-shadow: 0 8px 20px rgba(12, 20, 55, 0.35);
+}
+
+.top-bar__section {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.top-bar__section--actions {
+	gap: 0.4rem;
+}
+
+.top-bar__divider {
+	width: 1px;
+	height: 34px;
+	background: rgba(255, 255, 255, 0.35);
+}
+
+button {
+	cursor: pointer;
+	border: none;
+	outline: none;
+	font: inherit;
+	color: inherit;
+}
+
+.icon-button {
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	background: rgba(255, 255, 255, 0.12);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+	background: rgba(255, 255, 255, 0.25);
+	border-color: rgba(255, 255, 255, 0.65);
+	transform: translateY(-1px);
+}
+
+.icon-button svg {
+	width: 18px;
+	height: 18px;
+	stroke: currentColor;
+	stroke-width: 2;
+	fill: none;
+}
+
+.icon-button svg path,
+.icon-button svg polyline {
+	fill: none;
+}
+
+.pill-button {
+	padding: 0.4rem 1.15rem;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	background: rgba(255, 255, 255, 0.18);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.pill-button:hover,
+.pill-button:focus-visible {
+	background: rgba(255, 255, 255, 0.28);
+	border-color: rgba(255, 255, 255, 0.7);
+	transform: translateY(-1px);
+}
+
+.top-bar__status {
+	justify-self: end;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.4rem 0.85rem;
+	border-radius: 999px;
+	background: rgba(7, 12, 38, 0.28);
+	border: 1px solid rgba(255, 255, 255, 0.26);
+	font-size: 0.9rem;
+	font-weight: 500;
+}
+
+.status-dot {
+	position: relative;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.55);
+	display: inline-block;
+}
+
+.status-dot--dirty {
+	background: #ffb347;
+}
+
+.status-dot--dirty::after {
+	content: '';
+	position: absolute;
+	width: 12px;
+	height: 2px;
+	background: rgba(0, 0, 0, 0.4);
+	top: 4px;
+	left: -1px;
+	transform: rotate(45deg);
+	border-radius: 2px;
+}
+
+.status-text {
+	white-space: nowrap;
+	text-shadow: 0 1px 2px rgba(8, 11, 32, 0.35);
+}
+
+.file-menu {
+	position: relative;
+	z-index: 2000;
+}
+
+.file-menu__summary {
+	list-style: none;
+	display: inline-flex;
+	align-items: center;
+}
+
+.file-menu__summary::-webkit-details-marker {
+	display: none;
+}
+
+.file-menu__surface {
+	position: absolute;
+	top: calc(100% + 0.6rem);
+	left: 0;
+	min-width: 260px;
+	background: #ffffff;
+	color: #1d1f2b;
+	border-radius: 16px;
+	padding: 0.35rem 0;
+	box-shadow: 0 16px 40px rgba(14, 24, 62, 0.25);
+	opacity: 0;
+	transform: translateY(-6px);
+	transition: opacity 140ms ease, transform 140ms ease;
+	pointer-events: none;
+	z-index: 10;
+}
+
+.file-menu[open] .file-menu__surface {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+.file-menu__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.file-menu__item {
+	width: 100%;
+	background: transparent;
+	border: none;
+	padding: 0.55rem 1.1rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-weight: 500;
+	color: inherit;
+	border-radius: 10px;
+	text-align: left;
+}
+
+.file-menu__item:hover,
+.file-menu__item:focus-visible {
+	background: rgba(15, 115, 255, 0.08);
+}
+
+.file-menu__icon {
+	width: 22px;
+	height: 22px;
+	border-radius: 8px;
+	background: rgba(15, 115, 255, 0.15);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #0d5dff;
+}
+
+.file-menu__icon svg {
+	width: 14px;
+	height: 14px;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	fill: none;
+}
+
+.file-menu__icon svg path,
+.file-menu__icon svg circle {
+	fill: none;
+}
+
+.file-menu[open] .file-menu__summary {
+	background: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 720px) {
+	.top-bar {
+		grid-template-columns: auto 1fr auto;
+		gap: 0.75rem;
+		padding: 0 1rem;
+	}
+
+	.top-bar__divider {
+		display: none;
+	}
+
+	.pill-button {
+		padding: 0.35rem 0.95rem;
+	}
+
+	.status-text {
+		font-size: 0.8rem;
+	}
+}

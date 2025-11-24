@@ -1,0 +1,35 @@
+:host {
+  display: flex;
+  justify-content: center;
+}
+
+
+.toolbar, .shapes-panel, .brush-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 12px 8px;
+  gap: 20px;
+
+  width: 70px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+
+  position: fixed;            /* So it sticks on the left side */
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);    /* Perfect vertical centering */
+
+  z-index: 1000;              /* Ensure it stays above canvas */
+}
+
+.shapes-panel, .brush-panel {
+  display: none;
+  margin-left: 80px;
+}
+
+.shapes-panel.visible, .brush-panel.visible {
+  display: block;
+}

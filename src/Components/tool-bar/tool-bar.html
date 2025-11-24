@@ -1,0 +1,22 @@
+<div class="toolbar">
+  <app-tool-bar-button icon = 'cursor' [isSelected]="activePanel == PanelTypes.SelectMode" (click)="toogleSelectMode()"/>
+  <app-tool-bar-button icon="draw" [isSelected]="activePanel == PanelTypes.BrushPanel" (click)="toggleBrushPanel()"/>
+  <app-tool-bar-button icon = 'shape' [isSelected] = "activePanel == PanelTypes.ShapesPanel" (click)="toggleShapesPanel()"/>
+  <app-tool-bar-button icon = 'eraser' [isSelected] = "activePanel == PanelTypes.EraserMode" (click)="toggleEraserMode()"/>
+
+  <div class="brush-panel" [class.visible]="activePanel == PanelTypes.BrushPanel">
+    <app-tool-bar-button icon = 'pen' [isSelected]="selectedBrush === Shapes.Pen" (click)="selectBrush(Shapes.Pen)"/>
+    <app-tool-bar-button icon = 'marker' [isSelected]="selectedBrush === Shapes.Marker" (click)="selectBrush(Shapes.Marker)" />
+    <app-tool-bar-button icon = 'highlighter' [isSelected]="selectedBrush === Shapes.Highlighter" (click)="selectBrush(Shapes.Highlighter)"/>
+    <input type="color" [value]="activeStrokeColor" (input)="onColorChange($event)">
+  </div>
+
+  <div class="shapes-panel" [class.visible]="activePanel == PanelTypes.ShapesPanel">
+    <app-tool-bar-button icon = 'circle' (click)="konvaService.drawShape(Shapes.Circle, true)"/>
+    <app-tool-bar-button icon = 'square' (click)="konvaService.drawShape(Shapes.Square, true)" />
+    <app-tool-bar-button icon = 'rectangle' (click)="konvaService.drawShape(Shapes.Rectangle, true)"/>
+    <app-tool-bar-button icon = 'triangle' (click)="konvaService.drawShape(Shapes.Triangle, true)"/>
+    <app-tool-bar-button icon = 'line' (click)="konvaService.drawShape(Shapes.Line, true)"/>
+    <app-tool-bar-button icon = 'ellipse' (click)="konvaService.drawShape(Shapes.Ellipse, true)"/>
+  </div>
+</div>

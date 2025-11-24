@@ -1,0 +1,97 @@
+<header class="top-bar" role="banner">
+	<div class="top-bar__section top-bar__section--left">
+		<details class="file-menu">
+			<summary class="pill-button file-menu__summary" aria-haspopup="menu">File</summary>
+			<div class="file-menu__surface" role="menu">
+				<ul class="file-menu__list">
+					<li>
+						<button type="button" role="menuitem" class="file-menu__item">
+							<span class="file-menu__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<path d="M12 5v14" />
+									<path d="M5 12h14" />
+								</svg>
+							</span>
+							Create new design
+						</button>
+					</li>
+					<li>
+						<button type="button" role="menuitem" class="file-menu__item">
+							<span class="file-menu__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<circle cx="12" cy="12" r="8" />
+									<circle cx="12" cy="12" r="2" />
+									<path d="M12 4v2" />
+									<path d="M12 18v2" />
+									<path d="M4 12h2" />
+									<path d="M18 12h2" />
+								</svg>
+							</span>
+							Settings
+						</button>
+					</li>
+					<li>
+						<button type="button" role="menuitem" class="file-menu__item" (click)="konvaService.saveAsJson()">
+							<span class="file-menu__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<path d="M12 3v11" />
+									<path d="M6 11l6 6 6-6" />
+									<path d="M5 19h14" />
+								</svg>
+							</span>
+              Save
+						</button>
+					</li>
+          <li>
+            <button type="button" role="menuitem" class="file-menu__item">
+							<span class="file-menu__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<path d="M12 3v11" />
+									<path d="M6 11l6 6 6-6" />
+									<path d="M5 19h14" />
+								</svg>
+							</span>
+              Open
+            </button>
+          </li>
+					<li>
+						<button type="button" role="menuitem" class="file-menu__item">
+							<span class="file-menu__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<path d="M12 4c3.314 0 6 2.686 6 6 0 2.086-0.962 3.681-2.36 5.02-0.718 0.676-1.138 1.06-1.257 1.98h-4.766c-0.119-0.92-0.539-1.304-1.257-1.98C6.962 13.681 6 12.086 6 10c0-3.314 2.686-6 6-6z" />
+									<path d="M10 18h4" />
+									<path d="M11 21h2" />
+								</svg>
+							</span>
+							Suggest Improvement
+						</button>
+					</li>
+				</ul>
+			</div>
+		</details>
+	</div>
+
+	<div class="top-bar__divider" aria-hidden="true"></div>
+
+	<div class="top-bar__section top-bar__section--actions">
+		<button class="icon-button" type="button" aria-label="Undo" (click)="konvaService.undo()">
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<path d="M8 9H3V4" stroke-linecap="round" stroke-linejoin="round"></path>
+				<path d="M3 9c2.393-3.333 6.6-4 9.5-2.5 2.9 1.5 4.5 4.5 4.5 6.5s-1 4.5-3.5 5.5c-2.5 1-5 0-6.5-1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+			</svg>
+		</button>
+		<button class="icon-button" type="button" aria-label="Redo" (click)="konvaService.redo()">
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<path d="M16 9h5V4" stroke-linecap="round" stroke-linejoin="round"></path>
+				<path d="M21 9c-2.393-3.333-6.6-4-9.5-2.5-2.9 1.5-4.5 4.5-4.5 6.5s1 4.5 3.5 5.5c2.5 1 5 0 6.5-1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+			</svg>
+		</button>
+	</div>
+
+	<!-- <div class="top-bar__status" [attr.aria-live]="unsavedChanges ? 'assertive' : 'polite'">
+		<span class="status-dot" [class.status-dot--dirty]="unsavedChanges" aria-hidden="true"></span>
+		<span class="status-text">
+			{{ unsavedChanges ? statusDirtyLabel : statusCleanLabel }}
+		</span>
+	</div> -->
+</header>
